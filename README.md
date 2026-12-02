@@ -40,3 +40,20 @@ uv run gerar.py roteiros\meu-video.txt --velocidade +10%  # mais rápido
 ```powershell
 git pull
 ```
+
+## Backup do Kokoro (offline)
+
+A pasta `kokoro/` guarda uma cópia do modelo para uso sem internet:
+
+- `kokoro-v1.0.int8.onnx` (~92 MB): versão compacta do modelo. O original de ~310 MB
+  passa do limite de 100 MB do GitHub, mas continua disponível na página oficial:
+  https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.0
+- `voices-v1.0.bin` (~28 MB): todas as vozes, incluindo `pf_dora`, `pm_alex` e `pm_santa`.
+
+Para usar com o `kokoro-onnx`:
+
+```python
+from kokoro_onnx import Kokoro
+kokoro = Kokoro("kokoro/kokoro-v1.0.int8.onnx", "kokoro/voices-v1.0.bin")
+audio, sr = kokoro.create("Texto aqui", voice="pm_alex", speed=1.0, lang="pt-br")
+```
